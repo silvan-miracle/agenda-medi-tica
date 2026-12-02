@@ -131,6 +131,7 @@ select.sel,.filters select{appearance:none;-webkit-appearance:none;padding-right
 .chip[aria-pressed="true"]{color:var(--sm-tinta);font-weight:500;background:color-mix(in srgb,var(--c) 20%,transparent)}
 .chip .sw{width:10px;height:10px;border-radius:50%;background:var(--faint);flex-shrink:0}
 .chips-sep{flex-basis:100%;font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--sm-tinta);margin-top:8px}
+.chips-toggle{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--sm-texto-2);margin-top:10px}
 .legend .sw,.dot,i.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:6px;flex:none}
 .mini-h .dot,.mini-h .sw{margin-right:0}
@@ -227,6 +228,62 @@ footer.page{padding-block:28px 48px;display:flex;justify-content:space-between;a
 .card-pie{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:14px}
 .card-fuente{font-size:13px;line-height:1.35;color:var(--sm-texto-2);padding-bottom:2px}
 .card-logo{display:block;height:26px;width:auto;margin:0 calc(-26px*21/139) calc(-26px*21/139) auto;flex-shrink:0}
+
+/* ---------- móvil ---------- */
+@media (max-width:640px){
+  body{padding-inline:14px;font-size:14px}
+  .blob{filter:blur(70px)}
+  .blob.b1{width:340px;height:340px;left:-140px}
+  .blob.b2{width:360px;height:360px;right:-180px;top:380px}
+  .blob.b3{display:none}
+  header.page{padding-block:18px 0;gap:14px}
+  .sm-firma{width:calc(28px*948/139)}
+  .sm-logo{height:28px;width:calc(28px*990/139);margin:calc(-28px*21/139)}
+  .sm-lema{font-size:8.5px}
+  .brand h1{font-size:38px}
+  .brand .sub{font-size:15px}
+  nav.main-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;padding:5px;gap:2px;scrollbar-width:none;top:8px}
+  nav.main-tabs::-webkit-scrollbar{display:none}
+  nav.main-tabs button{flex:1 1 auto;justify-content:center;padding:9px 8px;font-size:12.5px}
+  nav.main-tabs .t{font-size:12.5px}
+  section.tabpanel{padding-block:20px 36px}
+  .src-head h2{font-size:26px}
+  .src-head .sub{font-size:15px}
+  .facts{gap:4px 16px;font-size:13px}
+  .grid{gap:16px;margin-top:18px}
+  .card{padding:20px 18px 16px;border-radius:22px}
+  .card:hover{transform:none}
+  .card h3{font-size:19px}
+  .card .subt{font-size:14px}
+  .ctrls{max-width:100%}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{padding:0 11px;font-size:13px;height:36px}
+  .brush-ctrls .seg button{height:30px;padding:0 9px;font-size:12.5px}
+  .chips{gap:6px}
+  .chip{font-size:12.5px;padding:6px 11px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+  .filters select,.filters input[type=search]{flex:1 1 100%;min-width:0}
+  .search input{height:48px;min-width:0;flex:1 1 100%;font-size:16px}
+  .search .btn{flex:1 1 auto;height:46px}
+  .sel,.filters select,.filters input{font-size:16px}
+  .nube{height:250px}
+  .card-pie{flex-wrap:wrap;gap:8px}
+  .card-fuente{flex:1 1 150px}
+  .export-btn{height:36px}
+  footer.page{flex-direction:column;align-items:flex-start}
+  #tip{max-width:230px}
+}
+
+@media (max-width:640px){
+  .chips-toggle{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--sm-campo);color:var(--sm-teal);font-size:14px;font-weight:500;margin-top:10px;cursor:pointer;transition:color .2s ease}
+  .chips-toggle:hover{color:var(--sm-tinta)}
+  .chips-toggle:active{color:var(--sm-purpura)}
+  .chips-toggle svg{transition:transform .25s ease}
+  .chips-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .chips.colapsable{margin-top:10px}
+  .chips.colapsable:not(.abierto) .chip[aria-pressed="false"],.chips.colapsable:not(.abierto) .chips-sep{display:none}
+}
 </style>
 
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -273,7 +330,8 @@ footer.page{padding-block:28px 48px;display:flex;justify-content:space-between;a
           <p class="subt">Cuota diaria de cada tema en todo el histórico · elige hasta cuatro · arrastra la barra inferior para acotar el periodo · antes del 14 de octubre, archivo completo de 8 medios (método distinto, compara con cautela)</p>
         </div>
         <span class="seg" id="seg-evo"><button data-v="todos" aria-pressed="true">Todos</button><button data-v="euskadi" aria-pressed="false">Euskadi</button><button data-v="espana" aria-pressed="false">España</button></span></div>
-        <div class="chips" id="evo-chips"></div>
+        <button type="button" class="chips-toggle" id="evo-toggle" aria-expanded="false" aria-controls="evo-chips"><span class="lbl">Elegir temas</span><svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="chips colapsable" id="evo-chips"></div>
         <div id="evo"></div>
         <div class="brush-wrap" id="evo-brush-wrap" hidden>
           <div class="brush-bar"><span class="brush-lab" id="evo-periodo"></span><span class="brush-ctrls"><span class="seg" id="seg-evo-rango"><button data-v="7">7 días</button><button data-v="30">30 días</button><button data-v="90">90 días</button><button data-v="all">Todo</button></span></span></div>
@@ -850,6 +908,7 @@ $("#seg-rango").addEventListener("click", e => { const b = e.target.closest("but
   S.rango = b.dataset.v; for (const x of $("#seg-rango").children) x.setAttribute("aria-pressed", x===b); render(); });
 $("#seg-evo").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   S.evoAmb = b.dataset.v; for (const x of $("#seg-evo").children) x.setAttribute("aria-pressed", x===b); renderEvo(); });
+$("#evo-toggle").addEventListener("click", () => { const c = $("#evo-chips"), a = !c.classList.contains("abierto"); c.classList.toggle("abierto", a); $("#evo-toggle").setAttribute("aria-expanded", a); $("#evo-toggle .lbl").textContent = a ? "Ocultar temas" : "Elegir temas"; });
 $("#evo-chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const k = b.dataset.k;
   S.evoSel = S.evoSel.includes(k) ? S.evoSel.filter(x=>x!==k) : [...S.evoSel, k].slice(-4); renderEvo(); });
 $("#seg-evo-rango").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
